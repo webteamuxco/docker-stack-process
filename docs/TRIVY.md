@@ -23,6 +23,8 @@ Default scan options:
 
 The vulnerability database is cached in the `trivy_cache` volume, so only the first run downloads it.
 
+Trivy runs as the host user (`HOST_UID`/`HOST_GID`, 1000 by default). Before each scan, the one-shot `trivy-cache-init` service (started automatically by `trivy` and `trivy-report`) gives the cache volume and `reports/trivy` to that user: Docker creates both owned by root.
+
 ## Commands
 
 Run the scan:
